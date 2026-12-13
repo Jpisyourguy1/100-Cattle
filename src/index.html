@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Cattle</title>
+<meta name="claude:search" content="100 Cattle is a daily party word game that opens with a cartoon longhorn cattle stampede across a golden prairie. You answer five funny prompts against a 15 second timer while a herd of 100 cattle runs behind you, and every weird answer makes some of the herd leave. You end up with a herd size, a blunt label like Sheep or Feral, a sharable emoji score card and a link to challenge a friend. Rustic Old West look, similar to Family Feud or Wordle-style daily games.">
+<meta name="description" content="Answer 5 questions. Say something weird and the herd leaves you.">
+<meta property="og:title" content="100 Cattle">
+<meta property="og:description" content="Answer 5 questions. Say something weird and the herd leaves you.">
+<meta property="og:url" content="https://100cattle.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#9e2b20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ecdcb8,#1c140e);--ink:light-dark(#2b1d12,#f0e2c4);--soft:light-dark(#6e5639,#bba783);
+--spot:light-dark(#2b1d12,#f0e2c4);--card:light-dark(#f7edd5,#281d15);--line:light-dark(#d6c19a,#4a3826);
+--red:#9e2b20;--grass:light-dark(#566b2c,#8aa14e);--gold:#c58a2b;--pink:light-dark(#e8b48f,#7a4a2c);--off:light-dark(#d9c7a3,#45362a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .11 0 0 0 0 .07 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:500 18px/1.5 "Zilla Slab",Georgia,serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,light-dark(rgba(110,70,30,.28),rgba(0,0,0,.55)))}
+h1,h2,h3,.big{font-family:Rye,"Zilla Slab",serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto;padding:14px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Rye,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.logo svg{width:38px;height:38px}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;background:var(--card)}
+.hdr{display:flex;gap:8px;align-items:center;flex:none}
+.tt{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}.tt[hidden]{display:none}
+.icon{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+main{max-width:1120px;margin:0 auto;padding:4px 16px 48px}
+#s-play,#s-reveal,#s-pay{max-width:660px;margin-inline:auto}
+.special{margin:10px auto 14px;max-width:260px;text-align:center}
+.special svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(25,12,4,.6))}
+.special p{margin:4px 0 0;font-family:Rye,serif;font-size:clamp(18px,4.6vw,22px);line-height:1.2}
+.special p em{font-style:normal;color:#ffd27a}
+.pay{text-align:center;margin-top:8vh}.pay p{font-size:20px}
+.linkish{background:none;border:0;color:inherit;font:inherit;font-size:17px;text-decoration:underline;cursor:pointer;margin-top:18px;opacity:.9}
+.restore{margin-top:16px;display:grid;gap:10px}
+.restore input{font:inherit;font-size:20px;text-align:center;padding:10px;background:transparent;color:inherit;border:0;border-bottom:2px solid var(--line)}
+#r-code{letter-spacing:4px;text-transform:uppercase}
+a.btn{text-decoration:none}
+.home-grid{display:grid;gap:20px;align-items:center}
+.res{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.res .row{margin-top:18px}
+footer{max-width:1120px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--soft);font-size:14px;border-top:2px solid var(--line)}
+.keys{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+kbd{border:2px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font:700 12px "Zilla Slab",serif}
+@media (min-width:900px){
+  .home-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;min-height:calc(100vh - 200px)}
+  .hero{text-align:left}.hero .cow{width:200px;margin:0 0 4px}
+  .hero h1{font-size:88px}.hero p{margin-left:0;font-size:20px}
+}
+@media (hover:none){.keys{display:none}}
+.screen{display:none}.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 24px;border-radius:16px;border:3px solid var(--ink);background:var(--red);color:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.wide{width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero .cow{width:min(96px,26vw);height:auto;display:block;margin:0 auto -6px}
+.hero h1{font-size:clamp(42px,11vw,72px);letter-spacing:.5px}
+.hero p{color:var(--soft);margin:6px auto 14px;max-width:30em}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:700}
+.steps b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:Rye;font-weight:400}
+label{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
+input[type=text]{width:100%;min-height:54px;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:20px;background:var(--bg);color:var(--ink);font-weight:700}
+.banner{background:var(--gold);color:#171410;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:16px;text-align:center}
+.muted{color:var(--soft);font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+/* play */
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--card)}
+.dots i.done{background:var(--ink)}.dots i.now{background:var(--red)}
+.slot{font-weight:800;color:var(--red);font-size:14px;text-align:center}
+.prompt{font-size:clamp(30px,8vw,44px);text-align:center;margin:8px 0 22px;min-height:2.2em;display:flex;align-items:center;justify-content:center}
+.timer{height:16px;border:3px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--bg);margin-bottom:6px}
+.timer div{height:100%;background:var(--grass);width:100%}
+.timer.hurry div{background:var(--red)}
+.secs{text-align:right;font-weight:800;font-size:14px;margin-bottom:14px}
+form{display:grid;gap:12px}
+/* reveal */
+.say{font-size:clamp(26px,7vw,36px);text-align:center}
+.say em{color:var(--red);font-style:normal}
+.jab{text-align:center;margin:6px 0 22px;font-family:Rye,serif;font-size:clamp(22px,5.5vw,30px);color:#ffb199;min-height:1.3em;animation:pop .45s ease}
+#s-reveal .card{margin-top:8vh}
+.say em{font-size:1.5em;display:inline-block;margin-right:4px}
+.board{display:grid;gap:7px;margin:16px 0}
+.bar{position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;justify-content:space-between;padding:8px 12px;font-weight:800}
+.bar span{position:relative;z-index:1}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--off);width:0;transition:width .7s ease}
+.bar.me{border-color:var(--red);border-width:3px}.bar.me i{background:var(--pink)}
+/* results */
+.type{text-align:center}
+.type .big{font-size:clamp(36px,10vw,54px);margin:4px 0}
+.score{display:flex;justify-content:center;gap:22px;margin:14px 0}
+.score div{text-align:center}.score .big{font-size:44px}
+.score .sq5{font-size:26px;white-space:nowrap;line-height:44px}
+.score small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+pre.share{white-space:pre-wrap;background:var(--bg);border:2px dashed var(--ink);border-radius:14px;padding:14px;font:16px/1.6 "Special Elite",monospace;margin:12px 0}
+.list{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.list li{display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--line);padding:8px 0}
+.list .sq{flex:none;font-size:20px}
+.list .q{font-weight:800;font-size:15px}.list .a{color:var(--soft);font-size:15px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;margin:12px 0}
+.vs .h{font-family:Rye;font-size:20px}
+.vs .p{grid-column:1/-1;font-weight:800;font-size:14px;color:var(--soft);margin-top:8px}
+.vs .m{font-weight:800;padding:6px 10px;border-radius:10px;background:var(--bg);border:2px solid var(--line);overflow-wrap:anywhere}
+.vs .m.same{background:var(--grass);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+.sec{margin-top:22px}
+.sec h2{font-size:28px;margin-bottom:6px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:28px}
+/* intro stampede */
+#intro{position:fixed;inset:0;z-index:50;background:#f2c27c;cursor:pointer;transition:opacity .9s ease,transform .9s cubic-bezier(.6,0,.3,1)}
+#intro.gone{opacity:0;transform:translateY(-6%);pointer-events:none}
+#plain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.it{position:absolute;left:0;right:0;top:9vh;text-align:center;color:#2b1d12;padding:0 16px;pointer-events:none}
+.it h1{font-size:clamp(52px,13vw,128px);text-shadow:0 3px 0 rgba(255,240,205,.55);opacity:0;transform:scale(1.7) rotate(-4deg)}
+.it .tag{font:clamp(16px,2.4vw,22px) "Special Elite",monospace;margin:10px 0 0;opacity:0}
+.it .btn{margin-top:22px;opacity:0;pointer-events:auto}
+#intro.title .it h1{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) forwards}
+#intro.title .it .tag{animation:fade .6s .45s forwards}
+#intro.title .it .btn{animation:fade .6s .9s forwards}
+@keyframes stamp{to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skip{position:absolute;right:14px;bottom:12px;font:14px "Special Elite",monospace;color:#2b1d12;opacity:.75;pointer-events:none}
+/* live herd stage */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#f2c27c;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+body.game footer,body.game .note{display:none}
+/* in-game: no panels, cream lettering with drop shadows straight on the prairie */
+body.game{--ink:#fff6e0;--soft:#f6e3bd;--line:rgba(255,246,224,.4);--bg:transparent;--card:transparent;--off:rgba(255,246,224,.22);--pink:rgba(158,43,32,.6);
+  color:#fff6e0;text-shadow:0 2px 2px rgba(25,12,4,.85),0 0 14px rgba(25,12,4,.6)}
+body.game .card{background:none;border:0;box-shadow:none;padding:6px 2px}
+body.game input[type=text]{background:none;border:0;border-bottom:3px solid #fff6e0;border-radius:0;text-shadow:inherit;box-shadow:0 2px 0 rgba(25,12,4,.5);text-align:center;font-size:24px}
+body.game input::placeholder{color:rgba(255,246,224,.75)}
+body.game .timer{border:0;height:10px;background:rgba(25,12,4,.35);box-shadow:0 1px 3px rgba(25,12,4,.6)}
+body.game .bar{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none}
+body.game .bar.me{border:0;border-bottom:3px solid #ffd27a}
+body.game .slot,body.game .say em{color:#ffd27a}
+body.game .btn{box-shadow:0 4px 0 rgba(25,12,4,.7),0 6px 16px rgba(25,12,4,.45);border-color:rgba(25,12,4,.8)}
+body.game .btn.alt{background:rgba(25,12,4,.25);color:#fff6e0;border-color:#fff6e0}
+body.game .chip,body.game .icon{background:none}
+body.game .vs .m{background:none}
+body.game .vs .m.same{background:rgba(86,107,44,.75)}
+body.game pre.share{background:none;border-color:var(--line)}
+body.game .list li{border-bottom-color:var(--line)}
+body.game kbd{text-shadow:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(40,18,6,.5),rgba(40,18,6,.2) 40%,rgba(40,18,6,0) 62%,rgba(40,18,6,.3))}
+.hc,.delta{z-index:1}
+body:not(.ingame):not(.replaying) .hc,body:not(.ingame):not(.replaying) .delta{display:none}
+body.game .banner{background:none;border:0;color:#ffd27a;font-size:20px;padding:0 0 6px}
+.replay-sq{text-align:center;font-size:clamp(34px,8vw,52px);letter-spacing:6px;min-height:1.4em;margin:6vh 0 8px;text-shadow:none}
+.replay-sq span{display:inline-block;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+#s-results.replay .res{display:none}
+#s-reveal.wait .board{display:none}
+#s-reveal .board{animation:pop .45s ease}
+.stage[hidden]{display:none}
+#herd-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hc{position:absolute;left:18px;bottom:12px;color:#fff6e0;display:flex;align-items:baseline;gap:10px;max-width:calc(100% - 36px);text-shadow:0 3px 3px rgba(25,12,4,.9),0 0 18px rgba(25,12,4,.7)}
+.hc .n{font:clamp(48px,9vw,96px)/1 Rye,serif;min-width:2ch}
+.hc .l{font:16px "Special Elite",monospace}
+.delta{position:absolute;right:18px;bottom:22px;color:#ffb199;font:22px "Special Elite",monospace;text-shadow:0 2px 2px rgba(25,12,4,.9),0 0 14px rgba(25,12,4,.7);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;max-width:60%}
+.delta.on{opacity:1;transform:none}
+.delta.kept{color:#d4f08f}
+@media (max-width:600px){.delta{right:auto;left:18px;bottom:84px;max-width:calc(100% - 36px)}}
+/* rustic overrides */
+.card{border:5px double var(--ink);border-radius:6px;box-shadow:5px 6px 0 light-dark(rgba(43,29,18,.35),rgba(0,0,0,.5))}
+.btn{font-family:Rye,serif;font-weight:400;font-size:20px;border-radius:6px;border:2px solid var(--ink);color:#f7edd5;box-shadow:3px 4px 0 var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.alt{color:var(--ink);text-shadow:none}
+.chip{font-family:"Special Elite",monospace;font-weight:400;border-radius:4px;border-width:2px;background:transparent}
+.icon{border-radius:6px;background:transparent}
+input[type=text]{border-radius:6px;border-width:2px;font-family:"Special Elite",monospace;font-weight:400}
+.timer,.bar{border-radius:4px}
+.steps b{border-radius:4px}
+.banner{border-radius:6px;background:var(--gold);color:#2b1d12}
+.slot{font-family:"Special Elite",monospace;font-weight:400}
+.toast{border-radius:6px;font-family:"Special Elite",monospace;font-weight:400}
+.hero .est{font-family:"Special Elite",monospace;color:var(--soft);font-size:15px;margin:0 0 6px}
+.rule{height:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-top:3px;width:140px;margin:10px 0}
+@media (max-width:899px){.rule{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Opening: a herd of cattle stampedes across the plain">
+  <canvas id="plain" aria-hidden="true"></canvas>
+  <div class="it">
+    <h1 data-t="@name"></h1>
+    <button class="btn" id="enter" data-t="introButton"></button>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+</svg>
+
+<div class="stage" id="stage" hidden>
+  <canvas id="herd-cv" aria-hidden="true"></canvas>
+  <div class="hc" role="status"><span class="n" id="herd-n">100</span><span class="l" data-t="herdCountLabel"></span></div>
+  <div class="delta" id="herd-delta"></div>
+</div>
+<header>
+  <a class="logo" href="#" id="home-link"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brand"/></svg><span data-t="@name"></span></a>
+  <div class="hdr">
+    <a class="icon tt" id="tiktok" target="_blank" rel="noopener" aria-label="100 Cattle on TikTok" title="TikTok" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+    <span class="chip" id="streak" title="Streak"></span>
+    <button class="icon" id="sound" aria-label="Sound on" title="Sound">🔊</button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="brand" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4.5"/>
+    <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <text x="32" y="39" text-anchor="middle" font-family="Rye,serif" font-size="19" fill="currentColor">100</text>
+    <path d="M18 46h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M14 14 9 7M50 14l5-7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main>
+  <!-- HOME -->
+  <section class="screen on" id="s-home">
+   <div class="home-grid">
+    <div class="hero">
+      <svg class="cow" viewBox="0 0 64 64" role="img" aria-label="100 Cattle brand mark"><use href="#brand"/></svg>
+      <h1 data-t="@name"></h1>
+      <div class="rule"></div>
+      <p data-t="heroBlurb"></p>
+    </div>
+    <div>
+    <div class="banner" id="challenge-banner" hidden></div>
+    <div class="card">
+      <input type="text" id="name" maxlength="16" autocomplete="nickname" aria-label="Your name">
+      <div style="height:16px"></div>
+      <button class="btn wide" id="play"></button>
+      <button class="btn alt wide" id="home-unl" style="margin-top:12px" hidden></button>
+    </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="s-play">
+    <div class="dots" id="dots"></div>
+    <div class="card">
+      <h2 class="prompt" id="prompt"></h2>
+      <div class="timer" id="timer"><div id="fill"></div></div>
+      <div class="secs" id="secs">15s</div>
+      <form id="answer-form">
+        <input type="text" id="answer" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+        <button class="btn wide" type="submit" data-t="lockButton"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section class="screen" id="s-reveal">
+    <div class="dots" id="dots2"></div>
+    <div class="card">
+      <h2 class="say" id="r-say"></h2>
+      <p class="jab" id="r-jab"></p>
+      <button class="btn wide" id="next"></button>
+    </div>
+  </section>
+
+  <!-- PAYWALL -->
+  <section class="screen" id="s-pay">
+    <div class="card pay">
+      <h2 class="big" data-t="paywallTitle"></h2>
+      <p data-t="paywallBody"></p>
+      <a class="btn wide" id="buy" data-t="paywallBuy"></a>
+      <button class="btn alt wide" id="pay-close" style="margin-top:12px" data-t="paywallClose"></button>
+      <button class="linkish" id="restore-open" data-t="restoreOpen"></button>
+      <form id="restore-email" class="restore" hidden>
+        <input id="r-email" type="email" autocomplete="email" maxlength="254" required>
+        <button class="btn alt wide" data-t="restoreSend"></button>
+      </form>
+      <form id="restore-code" class="restore" hidden>
+        <p id="r-sent" data-t="restoreSent"></p>
+        <input id="r-code" autocomplete="one-time-code" maxlength="12" required>
+        <button class="btn wide" data-t="restoreUnlock"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="s-results">
+   <div class="replay-sq" id="replay-sq" aria-hidden="true"></div>
+   <div class="res">
+    <div class="card type">
+      <div style="font-size:54px;line-height:1" id="res-emoji"></div>
+      <h2 class="big" id="res-type"></h2>
+      <div class="score"><div><div class="big" id="res-herd">0</div><small data-t="herdLabel"></small></div></div>
+      <div class="special">
+        <svg id="special-graph" viewBox="0 0 240 86" role="img"></svg>
+        <p id="res-special"></p>
+      </div>
+      <div class="row">
+        <button class="btn" id="copy-share" data-t="copyShare"></button>
+        <button class="btn alt" id="copy-link" data-t="copyLink"></button>
+      </div>
+      <button class="btn alt wide" id="again" style="margin-top:12px"></button>
+    </div>
+    <div class="card" id="friend-box" hidden>
+      <h2 id="f-title"></h2>
+      <div class="vs" id="vs"></div>
+      <button class="btn wide" id="copy-friend" data-t="copyFriend"></button>
+    </div>
+   </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/content.js"></script>
+<script>
+{
+/* =========================================================
+   PRAIRIE: shared cattle drawing + scenery
+   ========================================================= */
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const HAZE = hex('#e9b98a');
+const mix = (h, k) => { const c = hex(h); return `rgb(${c.map((v, i) => Math.round(v + (HAZE[i] - v) * k)).join(',')})`; };
+function palette(z) {
+  const k = (1 - z) * 0.62;
+  return { hide: mix('#6e4424', k), mane: mix('#3a2312', k), head: mix('#2a180b', k), leg: mix('#24150a', k),
+           horn: mix('#efe0bd', k), muz: mix('#4f3420', k) };
+}
+// Texas Longhorn coats: [hide, patches or null, legs/hooves]
+const COATS = [['#7a4a2a', null, '#3a2414'], ['#9c5a32', null, '#4a2a16'], ['#2e2018', null, '#1a110a'],
+               ['#eadfc6', '#5a3a22', '#4a3220'], ['#b06a3a', '#f1e6cf', '#4a2a16'], ['#eadfc6', '#9c5a32', '#4a3220']];
+function drawCattle(cx, b) {
+  const ph = b.ph, bob = -Math.abs(Math.sin(ph)) * 3.5, k = (1 - b.z) * 0.62;
+  if (b.coat === undefined) b.coat = Math.floor(Math.random() * COATS.length);
+  const [hideH, patchH, darkH] = COATS[b.coat], hide = mix(hideH, k), dark = mix(darkH, k);
+  cx.save(); cx.translate(b.x, b.y); cx.scale(b.s, b.s);
+  cx.lineCap = 'round'; cx.lineWidth = 5.5; cx.strokeStyle = dark;
+  for (const [hx, o] of [[-30, Math.PI + .5], [-20, Math.PI], [16, .5], [26, 0]]) {   // legs
+    const a = Math.sin(ph + o) * 0.6, hy = -22 + bob, L = 22;
+    const kx = hx + Math.sin(a) * L * .55, ky = hy + Math.cos(a) * L * .55;
+    const fx = kx + Math.sin(a * .4 - .2) * L * .5, fy = Math.min(0, ky + L * .5);
+    cx.beginPath(); cx.moveTo(hx, hy); cx.lineTo(kx, ky); cx.lineTo(fx, fy); cx.stroke();
+  }
+  cx.translate(0, bob);
+  cx.lineWidth = 2.5; cx.strokeStyle = dark;                                   // tail
+  const tw = Math.sin(ph * 2) * 5;
+  cx.beginPath(); cx.moveTo(-38, -40); cx.quadraticCurveTo(-48, -36 + tw, -47 + tw * .4, -20); cx.stroke();
+  cx.fillStyle = dark; cx.beginPath(); cx.ellipse(-47 + tw * .4, -18, 3, 5, 0, 0, 6.29); cx.fill();
+  cx.fillStyle = hide;                                                          // body + neck
+  cx.beginPath(); cx.ellipse(-6, -36, 36, 15, 0, 0, 6.29); cx.fill();
+  cx.beginPath(); cx.moveTo(18, -48); cx.quadraticCurveTo(34, -46, 42, -34); cx.lineTo(34, -24); cx.quadraticCurveTo(24, -24, 16, -26); cx.fill();
+  if (patchH) {                                                                 // spots
+    cx.save(); cx.beginPath(); cx.ellipse(-6, -36, 36, 15, 0, 0, 6.29); cx.clip();
+    cx.fillStyle = mix(patchH, k);
+    const sd = b.coat * 7;
+    cx.beginPath(); cx.ellipse(-22 + sd % 9, -42, 11, 8, .4, 0, 6.29); cx.fill();
+    cx.beginPath(); cx.ellipse(6 - sd % 5, -30, 9, 7, -.3, 0, 6.29); cx.fill();
+    cx.beginPath(); cx.ellipse(-34, -30, 7, 6, 0, 0, 6.29); cx.fill();
+    cx.restore();
+  }
+  cx.fillStyle = hide;                                                          // head, sloping down
+  cx.beginPath(); cx.ellipse(44, -30, 12, 8, 0.65, 0, 6.29); cx.fill();
+  cx.fillStyle = patchH ? mix(patchH, k) : dark;                                // muzzle
+  cx.beginPath(); cx.ellipse(51, -22, 5.5, 5, 0.6, 0, 6.29); cx.fill();
+  cx.fillStyle = dark; cx.beginPath(); cx.ellipse(35, -37, 6, 3, -0.5, 0, 6.29); cx.fill();   // ear
+  if (b.you) { // red bandana
+    cx.fillStyle = '#b3261e';
+    cx.beginPath(); cx.moveTo(26, -44); cx.quadraticCurveTo(33, -36, 36, -26); cx.lineTo(31, -24); cx.quadraticCurveTo(28, -34, 21, -42); cx.fill();
+    cx.beginPath(); cx.moveTo(32, -30); cx.lineTo(30, -14); cx.lineTo(37, -26); cx.closePath(); cx.fill();
+  }
+  cx.strokeStyle = mix('#efe0bd', k); cx.lineWidth = 3.2;                       // long horns
+  cx.beginPath(); cx.moveTo(40, -38); cx.quadraticCurveTo(56, -40, 64, -52); cx.stroke();
+  cx.beginPath(); cx.moveTo(38, -38); cx.quadraticCurveTo(24, -42, 16, -52); cx.stroke();
+  if (b.z > 0.25) {                                                             // eye
+    cx.fillStyle = '#fff6e0'; cx.beginPath(); cx.arc(45, -32, 3.2, 0, 6.29); cx.fill();
+    cx.fillStyle = '#140b04'; cx.beginPath(); cx.arc(46.2, -32, 1.7, 0, 6.29); cx.fill();
+  }
+  cx.restore();
+}
+function scenery(cx, W, H, hz, scroll) {
+  const sky = cx.createLinearGradient(0, 0, 0, hz);
+  sky.addColorStop(0, '#e98f4f'); sky.addColorStop(.55, '#f4b46c'); sky.addColorStop(1, '#fbe0a8');
+  cx.fillStyle = sky; cx.fillRect(0, 0, W, hz + 2);
+  const sx = W * .74, sy = hz - H * .07, r = Math.min(W, H) * .11;
+  const g = cx.createRadialGradient(sx, sy, r * .6, sx, sy, r * 2.6);
+  g.addColorStop(0, 'rgba(255,240,200,.9)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, hz);
+  cx.fillStyle = '#fff1cf'; cx.beginPath(); cx.arc(sx, sy, r, 0, 6.29); cx.fill();
+  const ridge = (col, base, amp, seed, flat, par) => {
+    cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, hz + 2);
+    for (let x = 0; x <= W + 20; x += 20) {
+      const u = (x + scroll * par) / Math.max(W, 700) * 1000;
+      let y = Math.sin(u * .004 + seed) * amp + Math.sin(u * .011 + seed * 2) * amp * .4;
+      if (flat) y = Math.max(y, -amp * .45) > amp * .3 ? -amp * 1.4 : y * .3;
+      cx.lineTo(x, hz - base + y);
+    }
+    cx.lineTo(W, hz + 2); cx.fill();
+  };
+  ridge('#d9946a', H * .1, H * .045, 1.3, true, .03);
+  ridge('#c47a52', H * .045, H * .02, 4.1, false, .08);
+  const gr = cx.createLinearGradient(0, hz, 0, H);
+  gr.addColorStop(0, '#d8b06a'); gr.addColorStop(.5, '#c4954e'); gr.addColorStop(1, '#a87a3c');
+  cx.fillStyle = gr; cx.fillRect(0, hz, W, H - hz);
+  cx.strokeStyle = 'rgba(120,84,36,.35)'; cx.lineWidth = 1.2;
+  for (let i = 0; i < 70; i++) {
+    const d = ((i * 59) % 100) / 100, y = hz + 6 + d * (H - hz);
+    const x = (((i * 137.5 - scroll * (.3 + d)) % W) + W) % W;
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 2, y - 6 - (y - hz) * .02); cx.stroke();
+  }
+}
+function dustPuffs(cx, list) {
+  for (const d of list) { cx.fillStyle = `rgba(222,186,128,${d.a})`; cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.29); cx.fill(); }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.Prairie = { drawCattle, scenery, palette };
+
+/* =========================================================
+   STAGE: the live herd you run with during the game
+   ========================================================= */
+const st = document.getElementById('stage'), scv = document.getElementById('herd-cv'), sx = scv.getContext('2d');
+let SW = 0, SH = 0, shz = 0, herd = [], sdust = [], scroll = 0, sraf = 0, slast = 0, shown = false;
+let target = 100, display = 100;
+
+function rnd(seed) { let x = seed; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+function buildHerd() {
+  const r = rnd(4242);
+  herd = Array.from({length: 100}, (_, i) => {
+    // random spot inside an ellipse: u = across, z = depth
+    const u = r() * 2 - 1, z = r();
+    return {u, z, ph: r() * 6.28, f: 10 + r() * 4, w: r() * 6.28, c: palette(z), leaving: false, gone: false, vx: 0, x: 0, you: false};
+  });
+  const me = herd[0]; me.u = 0.12; me.z = 0.97; me.c = palette(me.z); me.you = true;
+  herd.sort((a, b) => a.z - b.z);
+}
+function sizeStage() {
+  herd.forEach(b => { b.x = b.y = b.s = 0; });
+  const d = Math.min(devicePixelRatio || 1, 2);
+  SW = st.clientWidth; SH = st.clientHeight; shz = SH * 0.42;
+  scv.width = SW * d; scv.height = SH * d; sx.setTransform(d, 0, 0, d, 0, 0);
+}
+let spread = 1;
+function place(b, t) {
+  // a shrinking herd drifts to the front so it never hides behind the cards
+  const zz = 1 - (1 - b.z) * spread;
+  const ts = (0.3 + 0.6 * zz) * Math.min(SH, SW * 0.9) / 400, ty = shz + 12 + zz * (SH - shz - 18);
+  b.s = b.s ? b.s + (ts - b.s) * 0.04 : ts;
+  b.y = b.y ? b.y + (ty - b.y) * 0.04 : ty;
+  const tx = SW * 0.5 + b.u * SW * 0.47 * spread + Math.sin(t * 0.9 + b.w) * 10;
+  b.x = b.x ? b.x + (tx - b.x) * 0.06 : tx;
+}
+function sframe(now) {
+  const dt = Math.min(.05, (now - slast) / 1000 || 0); slast = now;
+  const t = now / 1000;
+  if (!still) scroll += dt * 240;
+  display += (target - display) * Math.min(1, dt * 4);
+  document.getElementById('herd-n').textContent = Math.round(display);
+  scenery(sx, SW, SH, shz, scroll);
+  for (const d of sdust) { d.x -= 240 * dt * (.6 + d.z); d.y -= 6 * dt; d.r += 14 * dt * d.k; d.a -= dt * .7; }
+  sdust = sdust.filter(d => d.a > 0);
+  let di = 0; sdust.sort((a, b) => a.z - b.z);
+  spread = 0.25 + 0.75 * Math.sqrt(herd.filter(h => !h.leaving).length / 100);
+  for (const b of herd) {
+    if (b.gone) continue;
+    while (di < sdust.length && sdust[di].z <= b.z) dustPuffs(sx, [sdust[di++]]);
+    if (b.leaving) {
+      // falls behind: slows, then drifts off the left edge
+      b.vx = Math.max(b.vx - dt * (260 + 200 * b.z), -420);
+      b.x += b.vx * dt; b.ph += b.f * dt * 0.7;
+      if (b.x < -60 * b.s) { b.gone = true; continue; }
+    } else {
+      place(b, t); if (!still) b.ph += b.f * dt;
+      if (!still && Math.random() < dt * 1.5 && sdust.length < 220)
+        sdust.push({x: b.x - 30 * b.s, y: b.y - 3 * b.s, r: 5 * b.s, k: b.s, a: .4, z: b.z - .001});
+    }
+    drawCattle(sx, b);
+  }
+  dustPuffs(sx, sdust.slice(di));
+  if (shown && !still) sraf = requestAnimationFrame(sframe);
+}
+const redraw = () => { if (still) { slast = performance.now(); sframe(slast + 16); } };
+new ResizeObserver(() => { if (shown) { sizeStage(); redraw(); } }).observe(st);
+
+window.Stage = {
+  show(on) {
+    if (on === shown) return;
+    shown = on; st.hidden = !on;
+    cancelAnimationFrame(sraf);
+    if (on) { sizeStage(); slast = performance.now(); if (still) redraw(); else sraf = requestAnimationFrame(sframe); }
+  },
+  reset(n = 100) {
+    buildHerd(); sdust = [];
+    const keep = new Set(herd.filter(b => b.you).concat(herd.filter(b => !b.you).slice(0, n - 1)));
+    herd.forEach(b => { if (!keep.has(b)) { b.leaving = true; b.gone = true; } });
+    target = display = n; redraw();
+  },
+  // shrink to n cattle; the ones that leave fall behind one by one
+  set(n) {
+    const active = herd.filter(b => !b.leaving && !b.you);
+    const lose = Math.max(0, active.length + 1 - n);
+    const order = active.sort(() => Math.random() - .5).slice(0, lose);
+    order.forEach((b, i) => setTimeout(() => { b.leaving = true; b.vx = 40; }, still ? 0 : 900 * i / Math.max(1, lose)));
+    target = n;
+    return lose;
+  }
+};
+
+/* =========================================================
+   INTRO: the stampede that opens the site
+   ========================================================= */
+const intro = document.getElementById('intro'), cv = document.getElementById('plain'), cx = cv.getContext('2d');
+let W, H, hz, raf, stream = [], dust = [], t0 = performance.now(), last = t0, done = false;
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; hz = H * 0.5;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+}
+function spawn(b, first) {
+  b.z = Math.random();
+  b.s = (0.16 + 0.8 * b.z ** 1.4) * Math.min(H, W * 1.6) / 420;
+  b.y = hz + 6 + b.z ** 1.15 * (H - hz - 14);
+  b.v = (120 + 330 * b.z) * (0.9 + Math.random() * 0.25);
+  b.x = first ? -Math.random() * W * 1.3 - 60 * b.s : -60 * b.s - Math.random() * W * 0.35;
+  b.ph = Math.random() * 6.28; b.f = 11 + Math.random() * 4; b.c = palette(b.z);
+  return b;
+}
+function makeHerd() {
+  const n = Math.round(Math.min(170, Math.max(70, W * H / 7000)));
+  stream = Array.from({length: n}, () => spawn({}, true)).sort((a, b) => a.z - b.z);
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000, shake = still ? 0 : Math.min(1, t / 1.5) * 1.6;
+  cx.save(); cx.translate(Math.sin(t * 47) * shake, Math.cos(t * 39) * shake * .6);
+  scenery(cx, W, H, hz, 0);
+  for (const d of dust) { d.x += d.vx * dt; d.y -= 8 * dt; d.r += 26 * dt * d.k; d.a -= dt * .55; }
+  dust = dust.filter(d => d.a > 0); dust.sort((a, b) => a.z - b.z);
+  let di = 0;
+  for (const b of stream) {
+    while (di < dust.length && dust[di].z <= b.z) dustPuffs(cx, [dust[di++]]);
+    if (!still) {
+      b.x += b.v * dt; b.ph += b.f * dt;
+      if (b.x - 60 * b.s > W) spawn(b, false);
+      if (b.x > -40 && b.x < W + 40 && Math.random() < dt * (3 + 9 * b.z) && dust.length < 420)
+        dust.push({x: b.x - 30 * b.s, y: b.y - 4 * b.s, r: 6 * b.s, k: b.s, vx: -b.v * .25, a: .45, z: b.z - .001});
+    }
+    drawCattle(cx, b);
+  }
+  dustPuffs(cx, dust.slice(di));
+  cx.restore();
+  if (!done && !still) raf = requestAnimationFrame(frame);
+}
+function close() {
+  if (done) return; done = true;
+  intro.classList.add('gone');
+  setTimeout(() => { cancelAnimationFrame(raf); intro.remove(); }, 950);
+  removeEventListener('resize', onResize); removeEventListener('keydown', onKey);
+}
+const onResize = () => { size(); makeHerd(); if (still) frame(performance.now()); };
+const onKey = e => { if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); close(); } };
+size(); makeHerd();
+intro.addEventListener('click', close);
+addEventListener('resize', onResize); addEventListener('keydown', onKey);
+if (still) {
+  stream.forEach(b => { b.x = Math.random() * W; });
+  frame(performance.now()); intro.classList.add('title');
+} else {
+  raf = requestAnimationFrame(frame);
+  setTimeout(() => intro.classList.add('title'), 1600);
+  setTimeout(close, 9000);
+}
+}
+</script>
+
+<script>
+{
+const D = window.CATTLE_DATA;
+const T = D.text;
+const fmt = (k, v = {}) => String(T[k] ?? '').replace(/\{(\w+)\}/g, (_, x) => x in v ? v[x] : x === 'domain' ? D.site.domain : '{' + x + '}');
+const SITE = 'https://' + D.site.domain + '/';
+document.title = D.site.name;
+document.querySelectorAll('[data-t]').forEach(el => { el.textContent = el.dataset.t === '@name' ? D.site.name : fmt(el.dataset.t); });
+document.getElementById('name').placeholder = fmt('namePlaceholder');
+document.getElementById('answer').placeholder = fmt('answerPlaceholder');
+document.getElementById('r-email').placeholder = fmt('restoreEmail');
+if (/^https:\/\/(www\.)?tiktok\.com\//.test(D.site.tiktok || '')) { const t = document.getElementById('tiktok'); t.href = D.site.tiktok; t.hidden = false; }
+document.getElementById('r-code').placeholder = fmt('restoreCode');
+const SECS = 15;
+const LAUNCH = new Date(2026, 11, 12); // local midnight, Dec 12 2026 = herd #1
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = Object.fromEntries(D.prompts.map(p => [p.id, p]));
+
+/* ---------- storage ---------- */
+const KEY = 'cattle.v1';
+let store = {name:'', results:{}, streak:{last:-1, count:0}, sound:true};
+try { Object.assign(store, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+
+/* ---------- day ---------- */
+function todayIndex() {
+  const n = new Date(); const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.max(0, Math.round((t - LAUNCH) / 864e5));
+}
+const dayPrompts = d => D.days[d % D.days.length].map(id => byId[id]);
+const dayIds = d => D.days[d % D.days.length].slice();
+const roundPrompts = (day, r) => (r && r.ids ? r.ids.map(id => byId[id]) : dayPrompts(day));
+const validIds = ids => Array.isArray(ids) && ids.length === 5 && ids.every(id => byId[id]);
+// drop saved rounds whose questions no longer exist (the question list was rewritten)
+for (const [d, r] of Object.entries(store.results)) if (!r || !validIds(r.ids)) delete store.results[d];
+// Unlimited: 5 random questions you haven't seen yet (today's daily set excluded).
+// Once you've seen them all, the pool starts over.
+function randomIds(day) {
+  const daily = new Set(dayIds(day)), all = D.prompts.map(p => p.id).filter(id => !daily.has(id));
+  let seen = new Set((store.seen || []).filter(id => byId[id]));
+  let pool = all.filter(id => !seen.has(id));
+  if (pool.length < 5) { seen = new Set(); pool = all.slice(); }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const pick = pool.slice(0, 5);
+  pick.forEach(id => seen.add(id)); store.seen = [...seen]; save();
+  return pick;
+}
+
+/* ---------- matching ---------- */
+function norm(s) {
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/^(a|an|the|my|some) /, '');
+}
+const sing = s => s.length > 3 ? s.replace(/(es|s)$/, '') : s;
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function match(p, raw) {
+  const x = norm(raw);
+  if (!x) return {rank: -1, canon: '', pct: 0};
+  // pass 1: exact (or plural) match against every answer; pass 2: typos and "contains"
+  for (const loose of [false, true]) {
+    for (let i = 0; i < p.answers.length; i++) {
+      const a = p.answers[i];
+      for (const k of [a.text, ...(a.aliases || [])].map(norm)) {
+        const tol = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0;
+        const hit = !loose ? (x === k || sing(x) === sing(k))
+          : (lev(x, k) <= tol || (k.length >= 4 && (' ' + x + ' ').includes(' ' + k + ' ')));
+        if (hit) return {rank: i, canon: a.text, pct: a.pct};
+      }
+    }
+  }
+  return {rank: -1, canon: x, pct: 4};   // offline guess for anything unlisted
+}
+
+/* ---------- scoring ---------- */
+// Ragebait: what players see is always marked up from the real number
+const RB = Object.assign({floor: 52, cap: 92, topAt: 40, niche: [3, 21, 41]}, D.ragebait || {});
+const markup = real => real < RB.niche.length
+  ? RB.niche[Math.max(0, Math.floor(real))]
+  : Math.round(RB.floor + (RB.cap - RB.floor) * Math.min(1, real / RB.topAt));
+const SQ = Object.assign({green: 70, yellow: 50}, D.squares || {});
+const square = (pct, raw, nz) => !raw || nz ? '⬛' : pct >= SQ.green ? '🟩' : pct >= SQ.yellow ? '🟨' : '⬛';
+const squares = r => r.pcts.map((pct, i) => square(pct, r.raw[i], r.nz && r.nz[i]));
+/* ---------- the herd: niche answers shrink it, common ones keep it ---------- */
+const HR = Object.assign({fullHerdAt: 75, leastKeeps: .5, nonsenseKeeps: .15, noAnswerKeeps: .5, minimumHerd: 1}, D.herdRules || {});
+function keepFrac(pct, raw, nz) {
+  if (!raw) return HR.noAnswerKeeps;
+  if (nz) return HR.nonsenseKeeps;
+  return Math.min(1, HR.leastKeeps + (1 - HR.leastKeeps) * pct / HR.fullHerdAt);
+}
+const shrink = (herd, f) => Math.max(HR.minimumHerd, Math.min(herd, Math.round(herd * f)));
+function herdPath(day, r) {
+  const ps = roundPrompts(day, r); let h = 100;
+  return ps.map((p, i) => (h = shrink(h, keepFrac(r.pcts[i], r.raw[i], r.nz && r.nz[i]))));
+}
+function herdType(n) {
+  return [...D.herdTypes].sort((a, b) => b.minHerd - a.minHerd).find(t => n >= t.minHerd) || {emoji: '', name: '', tagline: ''};
+}
+
+/* ---------- challenge links (#c-<base32>) ---------- */
+const B32 = '0123456789abcdefghijklmnopqrstuv';
+function enc(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj)); let bits = '', out = '';
+  for (const b of bytes) bits += b.toString(2).padStart(8, '0');
+  for (let i = 0; i < bits.length; i += 5) out += B32[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)];
+  return 'c-' + out;
+}
+function dec(h) {
+  try {
+    const s = h.replace(/^#?c-/, ''); let bits = '';
+    for (const ch of s) { const v = B32.indexOf(ch); if (v < 0) return null; bits += v.toString(2).padStart(5, '0'); }
+    const bytes = []; for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+    const o = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)));
+    if (o && o.p && !validIds(o.p)) delete o.p;
+    return (o && Array.isArray(o.a) && o.a.length === 5 && Number.isInteger(o.d)) ? o : null;
+  } catch(e) { return null; }
+}
+
+/* ---------- sound ---------- */
+let ac;
+function tone(f1, f2, dur, type = 'sine', vol = .15) {
+  if (!store.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+  } catch(e) {}
+}
+const moo = () => { tone(180, 120, .9, 'sawtooth', .08); tone(184, 118, .9, 'triangle', .1); };
+const buzz = n => { try { navigator.vibrate && navigator.vibrate(n); } catch(e) {} };
+
+/* ---------- ui helpers ---------- */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  Stage.show(true);
+  document.body.classList.add('game');
+  document.body.classList.toggle('ingame', id === 's-play' || id === 's-reveal');
+  document.body.classList.toggle('res', id === 's-results');
+  window.scrollTo(0, 0);
+}
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e) { toast(fmt('toastCopyFail')); }
+}
+function dots(el, i) { el.innerHTML = [0,1,2,3,4].map(k => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join(''); }
+function paintStreak() { $('streak').textContent = fmt('streak', {n: store.streak.count}); }
+function paintSound() { $('sound').textContent = store.sound ? '🔊' : '🔇'; $('sound').setAttribute('aria-label', store.sound ? 'Sound on' : 'Sound off'); }
+
+/* ---------- game state ---------- */
+let G = null, challenge = null, tick = null, shownDay = 0, shownResult = null, preview = false, shareText = '', friendText = '';
+
+function start(day, practice = false, ids = null) {
+  stopReplay();
+  store.name = $('name').value.trim().slice(0, 16); save();
+  if (!validIds(ids)) ids = dayIds(day);
+  G = {day, ids, prompts: ids.map(id => byId[id]), i: 0, raw: [], ms: [], preview, practice, herd: 100};
+  Stage.reset(100);
+  ask();
+}
+function ask() {
+  const p = G.prompts[G.i];
+  dots($('dots'), G.i);
+  $('herd-delta').classList.remove('on');
+  $('prompt').textContent = p.prompt;
+  $('answer').value = '';
+  show('s-play');
+  setTimeout(() => $('answer').focus(), 50);
+  const t0 = performance.now();
+  cancelAnimationFrame(tick);
+  let lastSec = SECS;
+  const step = now => {
+    const left = Math.max(0, SECS - (now - t0) / 1000);
+    $('fill').style.width = (left / SECS * 100) + '%';
+    $('timer').classList.toggle('hurry', left < 5);
+    const s = Math.ceil(left);
+    $('secs').textContent = s + 's';
+    if (s < lastSec && s <= 5 && s > 0) { tone(880, 880, .05, 'square', .04); }
+    lastSec = s;
+    if (left <= 0) return lock();
+    tick = requestAnimationFrame(step);
+  };
+  tick = requestAnimationFrame(step);
+}
+// Ask the AI judge how many of 100 people said it; fall back to word matching offline
+async function judgeAnswer(p, raw) {
+  if (!raw) return {rank: -1, canon: '', real: 0, pct: 0, nz: false};
+  let r = null;
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000);
+    const res = await fetch(API + '/judge', {method: 'POST', headers: {'content-type': 'application/json'},
+      body: JSON.stringify({id: p.id, answer: raw}), signal: ctl.signal});
+    clearTimeout(t);
+    if (res.ok) { const j = await res.json(); if (Number.isInteger(j.pct)) r = {rank: j.match, canon: j.canon || norm(raw), real: j.pct, nz: !!j.nonsense}; }
+  } catch(e) {}
+  if (!r) { const m = match(p, raw); r = {rank: m.rank, canon: m.canon, real: m.pct, nz: false}; }
+  r.pct = r.nz ? 0 : markup(r.real);
+  return r;
+}
+let judging = false;
+async function lock() {
+  cancelAnimationFrame(tick);
+  if (!G || judging || $('s-play').classList.contains('on') === false) return;
+  const p = G.prompts[G.i], raw = $('answer').value.trim().slice(0, 40), g = G;
+  const btn = document.querySelector('#answer-form button');
+  judging = true; $('answer').disabled = true; btn.disabled = true; btn.textContent = fmt('judging');
+  const m = await judgeAnswer(p, raw);
+  judging = false; $('answer').disabled = false; btn.disabled = false; btn.textContent = fmt('lockButton');
+  if (G !== g) return;
+  G.raw.push(raw); G.ms.push(m);
+  reveal(p, raw, m);
+}
+function reveal(p, raw, m) {
+  dots($('dots2'), G.i + 1);
+  const n = m.pct;
+  $('r-say').innerHTML = !raw ? esc(fmt('revealBlank'))
+    : m.nz ? esc(fmt('revealNonsense'))
+    : n ? esc(fmt('revealMatch', {n: '\u0001'})).replace('\u0001', `<em>${n}</em>`)
+    : esc(fmt('revealLone'));
+  // a jab for answers that are too normal
+  const tier = (!raw || m.nz) ? null : [...(D.jabs || [])].sort((x, y) => y.minPct - x.minPct).find(t => n >= t.minPct);
+  const jab = $('r-jab'); jab.textContent = tier ? tier.lines[Math.floor(Math.random() * tier.lines.length)] : '';
+  jab.style.animation = 'none'; void jab.offsetWidth; jab.style.animation = '';
+  const before = G.herd;
+  G.herd = shrink(before, keepFrac(m.pct, raw, m.nz));
+  const lost = Stage.set(G.herd);
+  const dl = $('herd-delta');
+  dl.textContent = lost ? fmt('herdLost', {n: lost}) : '';
+  dl.classList.toggle('kept', !lost);
+  if (lost) setTimeout(() => dl.classList.add('on'), 150);
+  $('next').textContent = fmt(G.i === 4 ? 'lastNextButton' : 'nextButton');
+  show('s-reveal');
+  const lostShare = (before - G.herd) / before;
+  if (lostShare === 0) { moo(); buzz([40, 40, 80]); } else if (lostShare < .5) { tone(520, 780, .25); buzz(30); } else { tone(300, 150, .35, 'triangle'); buzz(120); }
+}
+function next() {
+  if (!G) return;
+  if (G.i < 4) { G.i++; return ask(); }
+  finish();
+}
+function finish() {
+  const r = {ids: G.ids, raw: G.raw, canon: G.ms.map(m => m.canon), ranks: G.ms.map(m => m.rank), pcts: G.ms.map(m => m.pct), real: G.ms.map(m => m.real), nz: G.ms.map(m => m.nz)};
+  if (G.preview) { preview = false; return results(G.day, r, true, true); }
+  if (G.practice) return results(G.day, r, false, true); // extra rounds don't count toward today or the streak
+  store.results[G.day] = r;
+  if (G.day === todayIndex()) {
+    const s = store.streak;
+    if (s.last !== G.day) { s.count = s.last === G.day - 1 ? s.count + 1 : 1; s.last = G.day; }
+  }
+  save(); paintStreak();
+  results(G.day, r, false, true);
+}
+
+/* ---------- results ---------- */
+/* after the last question: replay the whole round, herd thinning out question by question */
+let replayT = [], replayEnd = null, replayAt = 0;
+function stopReplay() {
+  replayT.forEach(clearTimeout); replayT = [];
+  $('s-results').classList.remove('replay'); document.body.classList.remove('replaying');
+  if (replayEnd) { const f = replayEnd; replayEnd = null; f(); }
+}
+function replay(path, sqs) {
+  const sc = $('s-results'), rs = $('replay-sq'), dl = $('herd-delta');
+  sc.classList.add('replay'); document.body.classList.add('replaying'); replayAt = performance.now();
+  Stage.reset(100); rs.textContent = '';
+  let prev = 100;
+  path.forEach((n, i) => replayT.push(setTimeout(() => {
+    const lost = prev - n; prev = n;
+    Stage.set(n);
+    rs.insertAdjacentHTML('beforeend', `<span>${sqs[i]}</span>`);
+    dl.classList.remove('on'); dl.textContent = lost ? fmt('herdLost', {n: lost}) : '';
+    if (lost) { setTimeout(() => dl.classList.add('on'), 80); tone(300, 150, .3, 'triangle'); } else tone(520, 780, .15);
+  }, 200 + i * 300)));
+  replayEnd = () => { Stage.reset(path[path.length - 1]); rs.textContent = sqs.join(''); dl.classList.remove('on'); };
+  replayT.push(setTimeout(() => { replayEnd = null; sc.classList.remove('replay'); document.body.classList.remove('replaying'); dl.classList.remove('on'); }, 200 + path.length * 300 + 500));
+}
+/* "x% of people are more special than you" + a tiny bell curve */
+function special(herd) {
+  const SP = Object.assign({floor: 30, cap: 99}, D.special || {});
+  const x = Math.round(SP.floor + (SP.cap - SP.floor) * Math.min(100, Math.max(0, herd)) / 100);
+  $('res-special').innerHTML = esc(fmt('resultSpecial', {n: '\u0001'})).replace('\u0001', `<em>${x}%</em>`);
+  // bell curve of "specialness": boring on the left, special on the right; shade everyone to your right
+  const W = 240, base = 66, top = 10, N = 120, g = t => Math.exp(-t * t / 2);
+  const pts = Array.from({length: N + 1}, (_, i) => { const t = -3 + 6 * i / N; return [i / N * W, base - (base - top) * g(t), g(t)]; });
+  let acc = 0, total = pts.reduce((a, p) => a + p[2], 0), cut = N;   // find where x% of the area lies to the right
+  for (let i = N; i >= 0; i--) { acc += pts[i][2]; if (acc / total >= x / 100) { cut = i; break; } }
+  const line = ps => ps.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = ps => line(ps) + ` L${ps[ps.length - 1][0].toFixed(1)} ${base} L${ps[0][0].toFixed(1)} ${base} Z`;
+  const cx = pts[cut][0], cy = pts[cut][1];
+  $('special-graph').setAttribute('aria-label', fmt('resultSpecial', {n: x + '%'}));
+  $('special-graph').innerHTML =
+    `<path d="${area(pts)}" fill="rgba(255,246,224,.14)"/>` +
+    `<path d="${area(pts.slice(cut))}" fill="#ffd27a" opacity=".85"/>` +
+    `<path d="${line(pts)}" fill="none" stroke="#fff6e0" stroke-width="2"/>` +
+    `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#fff6e0" stroke-width="1.5" opacity=".7"/>` +
+    `<line x1="${cx}" y1="${base}" x2="${cx}" y2="${cy - 6}" stroke="#2a1208" stroke-width="5"/>` +
+    `<line x1="${cx}" y1="${base}" x2="${cx}" y2="${cy - 6}" stroke="#e0402f" stroke-width="3"/>` +
+    `<circle cx="${cx}" cy="${cy - 6}" r="5" fill="#e0402f" stroke="#fff6e0" stroke-width="1.5"/>` +
+    `<text x="${Math.min(W - 16, Math.max(16, cx))}" y="${Math.max(11, cy - 15)}" text-anchor="middle" font-family="Rye, serif" font-size="13" fill="#fff6e0" stroke="#2a1208" stroke-width="3" paint-order="stroke">${esc(fmt('graphYou'))}</text>` +
+    `<text x="2" y="${base + 15}" font-family="Special Elite, monospace" font-size="10" fill="#fff6e0" stroke="#2a1208" stroke-width="2.5" paint-order="stroke">${esc(fmt('graphLeft'))}</text>` +
+    `<text x="${W - 2}" y="${base + 15}" text-anchor="end" font-family="Special Elite, monospace" font-size="10" fill="#fff6e0" stroke="#2a1208" stroke-width="2.5" paint-order="stroke">${esc(fmt('graphRight'))}</text>`;
+}
+function results(day, r = store.results[day], isPreview = false, live = false) {
+  shownDay = day; shownResult = r;
+  const ps = roundPrompts(day, r);
+  const path = herdPath(day, r), herd = path[path.length - 1];
+  stopReplay();
+  $('replay-sq').textContent = squares(r).join('');
+  if (live) replay(path, squares(r)); else Stage.reset(herd);
+  $('herd-delta').classList.remove('on');
+  const bt = herdType(herd), sq = squares(r).join('');
+  $('res-emoji').textContent = bt.emoji;
+  $('res-type').textContent = bt.name;
+  $('res-herd').textContent = herd;
+  special(herd);
+  shareText = fmt('shareCard', {day: day + 1, squares: sq, herd, emoji: bt.emoji, type: bt.name});
+  friend(day, r, isPreview);
+  $('again').textContent = fmt(store.unlimited ? 'playAgain' : 'playUnlimited');
+  show('s-results');
+}
+function myLink(day) {
+  const r = shownResult || store.results[day];
+  return SITE + '#' + enc({d: day, n: store.name || '', a: r.canon, p: r.ids || dayIds(day)});
+}
+function friend(day, r, isPreview) {
+  const box = $('friend-box');
+  const mine = (r.ids || dayIds(day)).join(), theirs = (challenge && (challenge.p || dayIds(challenge.d)).join());
+  if (!challenge || mine !== theirs) { box.hidden = true; return; }
+  const ps = roundPrompts(day, r), them = challenge.n || fmt('friendFallback'), me = store.name || fmt('youFallback');
+  const same = r.canon.map((c, i) => c && c === challenge.a[i]);
+  const n = same.filter(Boolean).length;
+  $('f-title').textContent = fmt('friendTitle', {me, them, n});
+  $('vs').innerHTML = `<div class="h">${esc(me)}</div><div class="h">${esc(them)}</div>` + ps.map((p, i) =>
+    `<div class="p">${esc(p.prompt)}</div><div class="m ${same[i] ? 'same' : ''}">${r.canon[i] ? esc(r.canon[i]) : '—'}</div><div class="m ${same[i] ? 'same' : ''}">${challenge.a[i] ? esc(challenge.a[i]) : '—'}</div>`).join('');
+  friendText = fmt('friendShare', {me, them, n, squares: same.map(s => s ? '🟩' : '⬛').join('')});
+  box.hidden = false;
+}
+
+/* ---------- home ---------- */
+function home() {
+  challenge = dec(location.hash);
+  const day = challenge ? Math.min(challenge.d, todayIndex()) : todayIndex();
+  if (challenge) challenge.d = day;
+  const b = $('challenge-banner');
+  if (challenge) { b.hidden = false; b.textContent = fmt('challengeBanner', {friend: challenge.n || fmt('friendFallback'), day: day + 1}); }
+  else b.hidden = true;
+  $('name').value = store.name || '';
+  const friendRound = challenge && challenge.p && challenge.p.join() !== dayIds(day).join();
+  const done = !preview && !friendRound && store.results[day];
+  $('play').textContent = fmt(done ? (challenge ? 'playCompare' : 'playResults') : (challenge ? 'playChallenge' : 'playStart'));
+  $('play').onclick = () => { friendRound ? start(day, true, challenge.p) : done ? results(day) : start(day); };
+  $('home-unl').hidden = !done || !!challenge;
+  $('home-unl').textContent = fmt(store.unlimited ? 'playAgain' : 'playUnlimited');
+  stopReplay(); Stage.reset(100);
+  show('s-home');
+}
+
+/* ---------- events ---------- */
+$('answer-form').addEventListener('submit', e => { e.preventDefault(); lock(); });
+$('next').addEventListener('click', next);
+$('copy-share').addEventListener('click', () => copy(shareText, fmt('toastShare')));
+$('copy-friend').addEventListener('click', () => copy(friendText, fmt('toastFriend')));
+function unlimited(from) {
+  if (!store.unlimited) return paywall(from);
+  challenge = null; if (location.hash) history.replaceState(null, '', location.pathname);
+  start(todayIndex(), true, randomIds(todayIndex()));
+}
+let payFrom = 's-home';
+function paywall(from) {
+  payFrom = from;
+  const url = ((D.unlimited || {}).checkoutUrl || '').trim();
+  const buy = $('buy');
+  if (/^https:\/\//.test(url)) buy.href = url; else buy.removeAttribute('href');
+  resetRestore();
+  show('s-pay');
+}
+$('buy').addEventListener('click', e => { if (!$('buy').getAttribute('href')) { e.preventDefault(); toast(fmt('paywallNotReady')); } });
+$('pay-close').addEventListener('click', () => { if (payFrom === 's-results' && shownResult) show('s-results'); else home(); });
+$('again').addEventListener('click', () => unlimited('s-results'));
+$('home-unl').addEventListener('click', () => unlimited('s-home'));
+/* ---------- payments: the server in functions/ checks every purchase ---------- */
+const API = ((D.unlimited || {}).apiBase || '/api').replace(/\/$/, '');
+async function api(path, data) {
+  const r = await fetch(API + '/' + path, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(data)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  return {status: r.status, ...j};
+}
+function unlock(pass) {
+  store.pass = pass; store.unlimited = true; save();
+  toast(fmt('paywallThanks'));
+  if ($('s-pay').classList.contains('on')) unlimited(payFrom);
+  else home();
+}
+// Stripe sends buyers back to /?paid={CHECKOUT_SESSION_ID}
+async function checkPaid() {
+  const id = new URLSearchParams(location.search).get('paid');
+  if (!id) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  toast(fmt('paywallChecking'));
+  try {
+    const r = await api('verify', {session_id: id});
+    if (r.pass) unlock(r.pass); else toast(fmt('paywallFailed'));
+  } catch(e) { toast(fmt('paywallOffline')); }
+}
+// Re-check a saved pass; only a clear "no" from the server takes unlimited away
+async function checkPass() {
+  if (!store.pass) { if (store.unlimited) { store.unlimited = false; save(); } return; }
+  try {
+    const r = await api('check', {pass: store.pass});
+    if (r.ok === false) { store.unlimited = false; delete store.pass; save(); home(); }
+  } catch(e) {}
+}
+let restoreMail = '';
+$('restore-open').addEventListener('click', () => { $('restore-open').hidden = true; $('restore-email').hidden = false; $('r-email').focus(); });
+$('restore-email').addEventListener('submit', async e => {
+  e.preventDefault();
+  restoreMail = $('r-email').value.trim();
+  try {
+    const r = await api('restore-start', {email: restoreMail});
+    if (!r.ok) return toast(fmt(r.status === 400 ? 'restoreEmail' : 'paywallOffline'));
+    $('restore-email').hidden = true; $('restore-code').hidden = false; $('r-code').focus();
+  } catch(e) { toast(fmt('paywallOffline')); }
+});
+$('restore-code').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    const r = await api('restore-finish', {email: restoreMail, code: $('r-code').value});
+    if (r.pass) unlock(r.pass); else toast(fmt(r.status === 400 ? 'restoreBadCode' : 'paywallOffline'));
+  } catch(e) { toast(fmt('paywallOffline')); }
+});
+function resetRestore() { $('restore-open').hidden = false; $('restore-email').hidden = true; $('restore-code').hidden = true; $('r-code').value = ''; }
+$('copy-link').addEventListener('click', () => copy(myLink(shownDay), fmt('toastLink')));
+$('home-link').addEventListener('click', e => { e.preventDefault(); cancelAnimationFrame(tick); preview = false; if (location.hash) history.replaceState(null, '', location.pathname); home(); });
+$('sound').addEventListener('click', () => { store.sound = !store.sound; save(); paintSound(); if (store.sound) moo(); });
+window.addEventListener('hashchange', home);
+document.addEventListener('click', () => { if ($('s-results').classList.contains('replay') && performance.now() - replayAt > 500) stopReplay(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && $('s-results').classList.contains('replay') && performance.now() - replayAt > 500) { e.preventDefault(); return stopReplay(); }
+  if (e.key === 'Enter' && $('s-reveal').classList.contains('on') && !e.repeat) { e.preventDefault(); next(); }
+});
+
+paintStreak(); paintSound(); home(); checkPaid(); checkPass();
+}
+</script>
+
+</body>
+</html>

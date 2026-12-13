@@ -1,0 +1,4 @@
+# Cloudflare Pages settings for 100 Cattle (site in src/, server in functions/)
+name = "100cattle"
+pages_build_output_dir = "src"
+compatibility_date = "2026-12-01"
