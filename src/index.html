@@ -31,6 +31,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .chip{border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;background:var(--card)}
 .hdr{display:flex;gap:8px;align-items:center;flex:none}
 .tt{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}.tt[hidden]{display:none}
+.icon.off{opacity:.4;text-decoration:line-through}
 .icon{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
 main{max-width:1120px;margin:0 auto;padding:4px 16px 48px}
 #s-play,#s-reveal,#s-pay{max-width:660px;margin-inline:auto}
@@ -213,7 +214,8 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Special Elite",
   <div class="hdr">
     <a class="icon tt" id="tiktok" target="_blank" rel="noopener" aria-label="100 Cattle on TikTok" title="TikTok" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
     <span class="chip" id="streak" title="Streak"></span>
-    <button class="icon" id="sound" aria-label="Sound on" title="Sound">🔊</button>
+    <button class="icon" id="music" aria-label="Music on" title="Music">🎵</button>
+    <button class="icon" id="sound" aria-label="Sound effects on" title="Sound effects">🔊</button>
   </div>
 </header>
 
@@ -601,7 +603,7 @@ const byId = Object.fromEntries(D.prompts.map(p => [p.id, p]));
 
 /* ---------- storage ---------- */
 const KEY = 'cattle.v1';
-let store = {name:'', results:{}, streak:{last:-1, count:0}, sound:true};
+let store = {name:'', results:{}, streak:{last:-1, count:0}, sound:true, music:true};
 try { Object.assign(store, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
 
@@ -709,19 +711,96 @@ function dec(h) {
 }
 
 /* ---------- sound ---------- */
-let ac;
-function tone(f1, f2, dur, type = 'sine', vol = .15) {
-  if (!store.sound) return;
+// Everything is synthesized with Web Audio: no files to download. Sound effects and music have separate buses + toggles.
+let ac, sfxBus, musicBus, noiseBuf;
+function audio() {
+  if (!ac) {
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      sfxBus = ac.createGain(); sfxBus.connect(ac.destination);
+      musicBus = ac.createGain(); musicBus.gain.value = 0; musicBus.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch(e) { ac = null; }
+  }
+  if (ac && ac.state === 'suspended' && !document.hidden) ac.resume().catch(() => {});
+  return ac;
+}
+function tone(f1, f2, dur, type = 'sine', vol = .15, delay = 0) {
+  if (!store.sound || !audio()) return;
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
     o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+    o.connect(g).connect(sfxBus); o.start(t); o.stop(t + dur);
   } catch(e) {}
 }
+// filtered noise burst: clicks, whooshes, hoofbeats
+function noise(t, dur, f1, f2, vol, out, q = 4) {
+  const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = q;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.01, dur / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(bp).connect(g).connect(out); s.start(t, Math.random() * .5); s.stop(t + dur + .02);
+}
+const sfxNoise = (dur, f1, f2, vol, q) => { if (store.sound && audio()) try { noise(ac.currentTime, dur, f1, f2, vol, sfxBus, q); } catch(e) {} };
 const moo = () => { tone(180, 120, .9, 'sawtooth', .08); tone(184, 118, .9, 'triangle', .1); };
+const sfx = {
+  lock: () => { tone(260, 140, .12, 'square', .05); sfxNoise(.06, 2500, 1200, .25, 2); },          // answer locked in
+  timeUp: () => { tone(494, 247, .5, 'sawtooth', .05); tone(466, 233, .5, 'triangle', .07, .02); }, // sad trombone-ish slide
+  whip: () => sfxNoise(.18, 600, 5000, .35, 1.5),                                                  // next question
+  ding: () => { tone(1319, 1319, .25, 'sine', .07); tone(1760, 1760, .35, 'sine', .06, .08); },     // copied
+  fanfare: () => [392, 494, 587, 784].forEach((f, i) => { tone(f, f, i === 3 ? .7 : .18, 'triangle', .1, i * .11); tone(f * 2, f * 2, i === 3 ? .5 : .12, 'square', .015, i * .11); }),
+};
 const buzz = n => { try { navigator.vibrate && navigator.vibrate(n); } catch(e) {} };
+
+/* ---------- music: a loping campfire boom-chick tune, generated live ---------- */
+const Music = (() => {
+  const BPM = 104, E8 = 60 / BPM / 2;                  // one eighth note, in seconds
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // 8 bars, 8 eighths each. chord roots + chord tones (MIDI), melody (null = rest)
+  const CH = [[43, [67, 71, 74]], [48, [64, 67, 72]], [50, [66, 69, 74]], [43, [67, 71, 74]],
+              [43, [67, 71, 74]], [48, [64, 67, 72]], [50, [66, 69, 72]], [43, [67, 71, 74]]];
+  const _ = null;
+  const MEL = [67,_,71,74, 76,74,71,_,   72,_,76,_, 74,72,71,69,   69,_,66,69, 74,_,72,69,   71,_,67,_, 67,_,_,_,
+               74,_,79,_, 76,74,71,74,  76,_,72,76, 79,_,76,74,   74,72,69,_, 66,69,72,69,  67,_,_,71, 67,_,_,_];
+  let timer = null, step = 0, nextT = 0, on = false;
+  function pluck(t, f, dur, vol, type = 'triangle', cutoff = 2400) {
+    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = type; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.setValueAtTime(cutoff, t); lp.frequency.exponentialRampToValueAtTime(400, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(lp).connect(g).connect(musicBus); o.start(t); o.stop(t + dur + .02);
+  }
+  function play(i, t) {
+    const bar = Math.floor(i / 8) % 8, e = i % 8, [root, tones] = CH[bar];
+    if (e === 0 || e === 4) pluck(t, mtof(root + (e === 4 ? 7 : 0) - 12 * (root > 45)), .5, .22, 'triangle', 900);   // boom: root, then fifth
+    if (e === 2 || e === 6) tones.forEach((m, k) => pluck(t + k * .012, mtof(m - 12), .14, .045, 'sawtooth', 1800));  // chick: strummed chord
+    const m = MEL[(i % 64)];
+    if (m) pluck(t, mtof(m), .38, .09, 'square', 3200);                                                           // banjo-ish lead
+    if (e % 2 === 0) noise(t, .05, e % 4 ? 1500 : 900, 600, e % 4 ? .05 : .08, musicBus, 6);                        // clip-clop
+  }
+  function schedule() {
+    while (nextT < ac.currentTime + .15) { play(step++, nextT); nextT += E8; }
+  }
+  function fade(v) { const g = musicBus.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + .6); }
+  let level = .5;
+  return {
+    start() {
+      if (on || !store.music || !audio()) return;
+      on = true; step = 0; nextT = ac.currentTime + .1; fade(level);
+      timer = setInterval(schedule, 40); schedule();
+    },
+    stop() {
+      if (!on) return; on = false; fade(0);
+      const t = timer; timer = null; setTimeout(() => clearInterval(t), 700);
+    },
+    duck(quiet) { level = quiet ? .22 : .5; if (on) fade(level); },  // quieter while you're thinking
+  };
+})();
+// browsers only allow audio after a tap or key press, so start the music on the first one
+const firstGesture = () => { removeEventListener('pointerdown', firstGesture); removeEventListener('keydown', firstGesture); audio(); Music.start(); };
+addEventListener('pointerdown', firstGesture); addEventListener('keydown', firstGesture);
+document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend().catch(() => {}) : ac.resume().catch(() => {}); });
 
 /* ---------- ui helpers ---------- */
 function show(id) {
@@ -729,18 +808,22 @@ function show(id) {
   Stage.show(true);
   document.body.classList.add('game');
   document.body.classList.toggle('ingame', id === 's-play' || id === 's-reveal');
+  Music.duck(id === 's-play');
   document.body.classList.toggle('res', id === 's-results');
   window.scrollTo(0, 0);
 }
 let toastT;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
 async function copy(text, msg) {
-  try { await navigator.clipboard.writeText(text); toast(msg); }
+  try { await navigator.clipboard.writeText(text); toast(msg); sfx.ding(); }
   catch(e) { toast(fmt('toastCopyFail')); }
 }
 function dots(el, i) { el.innerHTML = [0,1,2,3,4].map(k => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join(''); }
 function paintStreak() { $('streak').textContent = fmt('streak', {n: store.streak.count}); }
-function paintSound() { $('sound').textContent = store.sound ? '🔊' : '🔇'; $('sound').setAttribute('aria-label', store.sound ? 'Sound on' : 'Sound off'); }
+function paintSound() {
+  $('sound').textContent = store.sound ? '🔊' : '🔇'; $('sound').setAttribute('aria-label', store.sound ? 'Sound effects on' : 'Sound effects off');
+  $('music').classList.toggle('off', !store.music); $('music').setAttribute('aria-label', store.music ? 'Music on' : 'Music off');
+}
 
 /* ---------- game state ---------- */
 let G = null, challenge = null, tick = null, shownDay = 0, shownResult = null, preview = false, shareText = '', friendText = '';
@@ -772,7 +855,7 @@ function ask() {
     $('secs').textContent = s + 's';
     if (s < lastSec && s <= 5 && s > 0) { tone(880, 880, .05, 'square', .04); }
     lastSec = s;
-    if (left <= 0) return lock();
+    if (left <= 0) { sfx.timeUp(); return lock(); }
     tick = requestAnimationFrame(step);
   };
   tick = requestAnimationFrame(step);
@@ -797,6 +880,7 @@ async function lock() {
   cancelAnimationFrame(tick);
   if (!G || judging || $('s-play').classList.contains('on') === false) return;
   const p = G.prompts[G.i], raw = $('answer').value.trim().slice(0, 40), g = G;
+  if (raw) sfx.lock();
   const btn = document.querySelector('#answer-form button');
   judging = true; $('answer').disabled = true; btn.disabled = true; btn.textContent = fmt('judging');
   const m = await judgeAnswer(p, raw);
@@ -830,7 +914,7 @@ function reveal(p, raw, m) {
 }
 function next() {
   if (!G) return;
-  if (G.i < 4) { G.i++; return ask(); }
+  if (G.i < 4) { G.i++; sfx.whip(); return ask(); }
   finish();
 }
 function finish() {
@@ -867,7 +951,7 @@ function replay(path, sqs) {
     if (lost) { setTimeout(() => dl.classList.add('on'), 80); tone(300, 150, .3, 'triangle'); } else tone(520, 780, .15);
   }, 200 + i * 300)));
   replayEnd = () => { Stage.reset(path[path.length - 1]); rs.textContent = sqs.join(''); dl.classList.remove('on'); };
-  replayT.push(setTimeout(() => { replayEnd = null; sc.classList.remove('replay'); document.body.classList.remove('replaying'); dl.classList.remove('on'); }, 200 + path.length * 300 + 500));
+  replayT.push(setTimeout(() => { sfx.fanfare(); replayEnd = null; sc.classList.remove('replay'); document.body.classList.remove('replaying'); dl.classList.remove('on'); }, 200 + path.length * 300 + 500));
 }
 /* "x% of people are more special than you" + a tiny bell curve */
 function special(herd) {
@@ -1027,6 +1111,7 @@ function resetRestore() { $('restore-open').hidden = false; $('restore-email').h
 $('copy-link').addEventListener('click', () => copy(myLink(shownDay), fmt('toastLink')));
 $('home-link').addEventListener('click', e => { e.preventDefault(); cancelAnimationFrame(tick); preview = false; if (location.hash) history.replaceState(null, '', location.pathname); home(); });
 $('sound').addEventListener('click', () => { store.sound = !store.sound; save(); paintSound(); if (store.sound) moo(); });
+$('music').addEventListener('click', () => { store.music = !store.music; save(); paintSound(); store.music ? Music.start() : Music.stop(); });
 window.addEventListener('hashchange', home);
 document.addEventListener('click', () => { if ($('s-results').classList.contains('replay') && performance.now() - replayAt > 500) stopReplay(); });
 document.addEventListener('keydown', e => {
