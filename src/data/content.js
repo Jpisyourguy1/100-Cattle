@@ -138,6 +138,11 @@
   // Based on the cattle left at the end: 1 left → floor %, 100 left → cap %.
   special: { floor: 30, cap: 99 },
 
+  // ---------- Background music ----------
+  // A little Old West loop made in the browser. on: false turns it off for everyone.
+  // volume: 0 to 1. bpm: speed. Players can mute it with the speaker button.
+  music: { on: true, volume: 0.35, bpm: 104 },
+
   // ---------- Jabs ----------
   // One random line shown under "x% of people agreed with you".
   // The highest tier the shown % reaches is used. The 5% tier roasts niche answers,
